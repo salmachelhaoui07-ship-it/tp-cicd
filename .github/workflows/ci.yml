@@ -1,29 +1,4 @@
 
-name: TP CI-CD
-
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Get project
-        uses: actions/checkout@v6
-
-      - name: Build application
-        run: |
-          mkdir dist
-          cp index.html dist/
-
-      - name: Save build files
-        uses: actions/upload-artifact@v4
-        with:
-          name: site-files
-          path: dist/
-
   test:
     runs-on: ubuntu-latest
     needs: build
@@ -32,17 +7,11 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: site-files
-          path: dist/
+          path: dist
 
-      - name: Test application
+      - name: Check downloaded files
         run: |
+          ls -R dist
           test -f dist/index.html
           grep -q "Gestion des employés" dist/index.html
-          echo "Test réussi"
-
-  deploy:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      - name: Deployment preparation
-        run: echo "Application prête pour le déploiement"
+          echo "Test reussi"
