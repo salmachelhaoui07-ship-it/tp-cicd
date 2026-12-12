@@ -1,0 +1,19 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build_app:
+  stage: build
+  script:
+    - echo "Application construite"
+
+test_app:
+  stage: test
+  script:
+    - echo "Test reussi"
+
+deploy_app:
+  stage: deploy
+  script:
+    - echo "Application deployee"
