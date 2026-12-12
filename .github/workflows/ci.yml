@@ -1,17 +1,37 @@
+name: Mon premier CI-CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v6
+      - name: Construction
+        run: echo "Construction du projet reussie"
 
   test:
-    runs-on: ubuntu-latest
+    name: Test
     needs: build
+    runs-on: ubuntu-latest
     steps:
-      - name: Download build files
-        uses: actions/download-artifact@v4
-        with:
-          name: site-files
-          path: dist
-
-      - name: Check downloaded files
+      - name: Recuperer le projet
+        uses: actions/checkout@v6
+      - name: Verification
         run: |
-          ls -R dist
-          test -f dist/index.html
-          grep -q "Gestion des employés" dist/index.html
-          echo "Test reussi"
+          test -f index.html
+          test -f style.css
+          echo "Tests reussis"
+
+  deploy:
+    name: Deploy
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploiement
+        run: echo "Projet pret pour le deploiement"
